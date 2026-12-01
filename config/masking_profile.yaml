@@ -1,0 +1,25 @@
+# Iki_PII_Masker profile (loaded with ProfileConfig.from_yaml). Masking is enforced at SILVER.
+# Keys under `columns` are <canonical entity>.<canonical field>; the silver builder looks every PII
+# column up here and rule M9 fails if a registered PII column has no entry.
+# `salt` and `seed` are overridden at run time from settings (masking_salt, seed); never commit real values.
+strategy: redact
+engine: polars
+salt: dev-only-salt
+seed: 20260302
+partial_keep: 3          # phone: keep the last 3 digits
+partial_side: right
+columns:
+  supplier.contact_name: fake          # deterministic per value (derived from value + seed)
+  supplier.contact_email: hmac         # HMAC with masking_salt: joinable without identity
+  supplier.contact_phone: partial      # keep last 3 digits
+  supplier.tax_id: hmac                # deduplication without exposure
+  purchase_order.requested_by_name: fake
+  purchase_order.requested_by_email: hmac
+  purchase_order.notes: redact         # free text: value-based detection, typed placeholders [PHONE] [EMAIL]
+
+# Used by the onboarding code (ignored by Iki_PII_Masker):
+x_onboarding:
+  notes_placeholders:
+    phone: "[PHONE]"
+    email: "[EMAIL]"
+  canary_prefix: "CANARY-"

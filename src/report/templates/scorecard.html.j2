@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Data quality scorecard - {{ tenant.name }}</title>
+<style>
+ body{font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:960px;padding:0 1rem;color:#1b2430}
+ h1{font-size:1.6rem;margin-bottom:.2rem} h2{margin-top:2rem;font-size:1.15rem;border-bottom:1px solid #d9dee5;padding-bottom:.2rem}
+ table{border-collapse:collapse;width:100%;margin:.5rem 0} th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #e6e9ee;vertical-align:top}
+ th{background:#f4f6f9} td.num{text-align:right;font-variant-numeric:tabular-nums}
+ .ok{color:#1a7f37}.warn{color:#9a6700;font-weight:600}.fail{color:#cf222e;font-weight:700}
+ .sum{background:#f4f6f9;padding:.8rem 1rem;border-radius:6px}.muted{color:#667085;font-size:.85rem}
+</style>
+</head>
+<body>
+<h1>Data quality scorecard</h1>
+<p class="muted">{{ tenant.name }} · generated {{ generated }}</p>
+<p class="sum">{{ summary }}</p>
+
+{% for fam, rows in families.items() %}
+<h2>{{ fam }}</h2>
+<table><tr><th>Check</th><th class="num">Value</th><th class="num">Target</th><th>Status</th><th>What it means</th></tr>
+{% for r in rows %}<tr><td>{{ r.metric }}</td><td class="num">{{ "{:,.0f}".format(r.value) }}</td><td class="num">{{ "" if r.target is none else "{:,.0f}".format(r.target) }}</td>
+<td class="{{ r.status }}">{{ r.status }}</td><td>{{ r.detail }}</td></tr>{% endfor %}
+</table>
+{% endfor %}
+
+<h2>Top ten suppliers by spend</h2>
+<table><tr><th>Supplier</th><th class="num">Ordered amount</th><th class="num">Active months</th></tr>
+{% for r in top_suppliers %}<tr><td>{{ r.canonical_name }}</td><td class="num">{{ "{:,.2f}".format(r.spend) }}</td><td class="num">{{ r.months }}</td></tr>{% endfor %}
+</table>
+
+<h2>Purchase order to invoice variance</h2>
+<table><tr><th>Status</th><th class="num">Purchase orders</th><th class="num">Net variance</th></tr>
+{% for r in variance %}<tr><td>{{ r.match_status }}</td><td class="num">{{ "{:,}".format(r.n) }}</td><td class="num">{{ "{:,.2f}".format(r.amount) }}</td></tr>{% endfor %}
+</table>
+
+<h2>Open invoices by age{% if aging %} (as of {{ aging[0].as_of_date }}){% endif %}</h2>
+<table><tr><th>Age bucket</th><th class="num">Invoices</th><th class="num">Open amount</th></tr>
+{% for r in aging %}<tr><td>{{ r.age_bucket }}</td><td class="num">{{ r.invoice_count }}</td><td class="num">{{ "{:,.2f}".format(r.open_amount) }}</td></tr>{% endfor %}
+</table>
+</body>
+</html>

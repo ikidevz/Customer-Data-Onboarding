@@ -1,0 +1,3 @@
+# ADR 0003: header detection rule relaxed
+
+The blueprint rule asks that the row after the header has >=50% numeric or date-like cells in the same columns. The BuildRight PO Register has 4 numeric/date columns out of 15 (27%), so the rule would never find its header. **Decision:** header row = first row in the first 15 with >=5 non-empty cells, >=60% text, whose next non-empty row has >=2 numeric/date-like cells. Mappings keep `header_row: auto` for Excel because title rows change from month to month (3 to 5 rows). Merged cells directly above the header give the two-level `<group>__<column>` names.

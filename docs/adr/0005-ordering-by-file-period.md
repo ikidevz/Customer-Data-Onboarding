@@ -1,0 +1,3 @@
+# ADR 0005: silver orders files by the period in the file name, not by arrival
+
+"Latest file wins" is defined on `(period digits in the file name, file name)`. Arrival order (`received_at`, file ids) is lineage only. This is what makes oracle test O4 true: delivering the same files in a different order yields identical silver and gold. Silver is a full deterministic rebuild per tenant (not a partial rebuild by key), which also makes O3 (idempotency) trivial to hold. Row `_source_file_id` values differ between arrival orders by design; O4 compares tables without them. The test found and fixed one leak (file ids inside reject payloads).

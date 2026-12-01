@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Data quality scorecard - BuildRight Construction</title>
+<style>
+ body{font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:960px;padding:0 1rem;color:#1b2430}
+ h1{font-size:1.6rem;margin-bottom:.2rem} h2{margin-top:2rem;font-size:1.15rem;border-bottom:1px solid #d9dee5;padding-bottom:.2rem}
+ table{border-collapse:collapse;width:100%;margin:.5rem 0} th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #e6e9ee;vertical-align:top}
+ th{background:#f4f6f9} td.num{text-align:right;font-variant-numeric:tabular-nums}
+ .ok{color:#1a7f37}.warn{color:#9a6700;font-weight:600}.fail{color:#cf222e;font-weight:700}
+ .sum{background:#f4f6f9;padding:.8rem 1rem;border-radius:6px}.muted{color:#667085;font-size:.85rem}
+</style>
+</head>
+<body>
+<h1>Data quality scorecard</h1>
+<p class="muted">BuildRight Construction · generated 2026-11-22 11:26 UTC</p>
+<p class="sum">We processed 600 purchase orders (2,304 lines) and 474 invoices for BuildRight Construction. 2 items need your attention; they are marked below.</p>
+
+
+<h2>Completeness</h2>
+<table><tr><th>Check</th><th class="num">Value</th><th class="num">Target</th><th>Status</th><th>What it means</th></tr>
+<tr><td>files_expected</td><td class="num">4</td><td class="num"></td>
+<td class="ok">ok</td><td>0 expected files not received</td></tr><tr><td>files_quarantined</td><td class="num">0</td><td class="num">0</td>
+<td class="ok">ok</td><td>none</td></tr><tr><td>files_received</td><td class="num">4</td><td class="num"></td>
+<td class="ok">ok</td><td>4 periods received (4 files landed, including master data and re-sends)</td></tr>
+</table>
+
+<h2>Structure</h2>
+<table><tr><th>Check</th><th class="num">Value</th><th class="num">Target</th><th>Status</th><th>What it means</th></tr>
+<tr><td>drift_additive</td><td class="num">1</td><td class="num"></td>
+<td class="ok">ok</td><td>new columns accepted with a note</td></tr><tr><td>drift_blocking</td><td class="num">0</td><td class="num">0</td>
+<td class="ok">ok</td><td>breaking changes that stop processing</td></tr><tr><td>drift_removed</td><td class="num">2</td><td class="num"></td>
+<td class="ok">ok</td><td>columns that stopped arriving</td></tr><tr><td>drift_rename_pending</td><td class="num">0</td><td class="num">0</td>
+<td class="ok">ok</td><td>renamed columns waiting for an approval entry</td></tr>
+</table>
+
+<h2>Parsing</h2>
+<table><tr><th>Check</th><th class="num">Value</th><th class="num">Target</th><th>Status</th><th>What it means</th></tr>
+<tr><td>hidden_sheets</td><td class="num">4</td><td class="num"></td>
+<td class="ok">ok</td><td>hidden sheets skipped</td></tr><tr><td>rows_excluded_repeat_headers</td><td class="num">0</td><td class="num"></td>
+<td class="ok">ok</td><td>repeated header rows left out on purpose</td></tr><tr><td>rows_excluded_totals</td><td class="num">109</td><td class="num"></td>
+<td class="ok">ok</td><td>subtotal/total rows left out on purpose</td></tr><tr><td>rows_parsed</td><td class="num">3,148</td><td class="num"></td>
+<td class="ok">ok</td><td>rows read into bronze</td></tr>
+</table>
+
+<h2>Quality</h2>
+<table><tr><th>Check</th><th class="num">Value</th><th class="num">Target</th><th>Status</th><th>What it means</th></tr>
+<tr><td>ambiguous_dates</td><td class="num">0</td><td class="num">0</td>
+<td class="ok">ok</td><td>dates where day and month could not be told apart (tenant convention applied)</td></tr><tr><td>line_math_mismatches</td><td class="num">0</td><td class="num">0</td>
+<td class="ok">ok</td><td>line amount differs from quantity x price</td></tr><tr><td>rows_rejected</td><td class="num">0</td><td class="num">0</td>
+<td class="ok">ok</td><td>rows set aside with a reason</td></tr>
+</table>
+
+<h2>Matching</h2>
+<table><tr><th>Check</th><th class="num">Value</th><th class="num">Target</th><th>Status</th><th>What it means</th></tr>
+<tr><td>suppliers_auto_matched</td><td class="num">49</td><td class="num"></td>
+<td class="ok">ok</td><td>names matched to an existing supplier</td></tr><tr><td>suppliers_for_review</td><td class="num">0</td><td class="num">0</td>
+<td class="ok">ok</td><td>names a person should confirm</td></tr><tr><td>suppliers_new</td><td class="num">30</td><td class="num"></td>
+<td class="ok">ok</td><td>names that created a supplier</td></tr>
+</table>
+
+<h2>Reconciliation</h2>
+<table><tr><th>Check</th><th class="num">Value</th><th class="num">Target</th><th>Status</th><th>What it means</th></tr>
+<tr><td>pos_matched</td><td class="num">404</td><td class="num"></td>
+<td class="ok">ok</td><td>purchase orders matched</td></tr><tr><td>pos_over</td><td class="num">33</td><td class="num"></td>
+<td class="warn">warn</td><td>purchase orders over</td></tr><tr><td>pos_under</td><td class="num">37</td><td class="num"></td>
+<td class="warn">warn</td><td>purchase orders under</td></tr><tr><td>pos_uninvoiced</td><td class="num">126</td><td class="num"></td>
+<td class="ok">ok</td><td>purchase orders uninvoiced</td></tr>
+</table>
+
+<h2>Privacy</h2>
+<table><tr><th>Check</th><th class="num">Value</th><th class="num">Target</th><th>Status</th><th>What it means</th></tr>
+<tr><td>pii_findings_after_masking</td><td class="num">0</td><td class="num">0</td>
+<td class="ok">ok</td><td>personal values found after masking</td></tr><tr><td>pii_values_masked</td><td class="num">1,200</td><td class="num"></td>
+<td class="ok">ok</td><td>personal values masked before silver</td></tr>
+</table>
+
+
+<h2>Top ten suppliers by spend</h2>
+<table><tr><th>Supplier</th><th class="num">Ordered amount</th><th class="num">Active months</th></tr>
+<tr><td>Ilagan Steel Inc</td><td class="num">6,529,728.65</td><td class="num">4</td></tr><tr><td>Ocampo Abad Steel Co.</td><td class="num">3,097,255.71</td><td class="num">4</td></tr><tr><td>Villanueva &amp; Magno Lumber Co.</td><td class="num">2,839,831.05</td><td class="num">4</td></tr><tr><td>Dumlao &amp; Quizon Industrial Ltd.</td><td class="num">1,512,416.35</td><td class="num">4</td></tr><tr><td>Macaraeg Industrial Corporation</td><td class="num">1,346,247.52</td><td class="num">4</td></tr><tr><td>Santos &amp; Valdez Hardware Corporation.</td><td class="num">1,248,346.06</td><td class="num">4</td></tr><tr><td>Fernandez &amp; Vergara Electrical Co.</td><td class="num">1,243,325.11</td><td class="num">4</td></tr><tr><td>Fernandez &amp; Manalo Steel Inc.</td><td class="num">1,039,011.29</td><td class="num">4</td></tr><tr><td>cruz &amp; enriquez hardware ltd.</td><td class="num">758,264.01</td><td class="num">4</td></tr><tr><td>Manalo Steel Inc</td><td class="num">675,781.68</td><td class="num">4</td></tr>
+</table>
+
+<h2>Purchase order to invoice variance</h2>
+<table><tr><th>Status</th><th class="num">Purchase orders</th><th class="num">Net variance</th></tr>
+<tr><td>matched</td><td class="num">404</td><td class="num">0.00</td></tr><tr><td>over</td><td class="num">33</td><td class="num">49,166.74</td></tr><tr><td>under</td><td class="num">37</td><td class="num">-97,250.01</td></tr><tr><td>uninvoiced</td><td class="num">126</td><td class="num">-5,051,049.49</td></tr>
+</table>
+
+<h2>Open invoices by age (as of 2026-04-30)</h2>
+<table><tr><th>Age bucket</th><th class="num">Invoices</th><th class="num">Open amount</th></tr>
+<tr><td>current</td><td class="num">75</td><td class="num">4,070,801.55</td></tr><tr><td>1-30</td><td class="num">31</td><td class="num">1,555,401.69</td></tr><tr><td>31-60</td><td class="num">23</td><td class="num">1,550,233.73</td></tr><tr><td>61-90</td><td class="num">5</td><td class="num">145,670.39</td></tr><tr><td>over_90</td><td class="num">0</td><td class="num">0.00</td></tr>
+</table>
+</body>
+</html>

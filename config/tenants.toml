@@ -1,0 +1,47 @@
+# One block per customer. Switch one on at a time to start.
+
+[[tenant]]
+code = "buildright"
+name = "BuildRight Construction"
+enabled = true
+format = "xlsx"
+incoming_folder = "data/incoming/buildright"
+currency = "PHP"
+date_convention = "MM/DD/YYYY"
+encoding = "auto"
+decimal_separator = "."
+thousands_separator = ","
+timezone = "Asia/Manila"
+cadence = "monthly"
+null_tokens = ["", "N/A", "NA", "-", "null", "None"]
+
+[[tenant]]
+code = "fiestafoods"
+name = "Fiesta Foods Group"
+enabled = false
+format = "csv"
+incoming_folder = "data/incoming/fiestafoods"
+currency = "PHP"
+date_convention = "DD/MM/YYYY"
+encoding = "auto"
+delimiter = ";"
+decimal_separator = ","
+thousands_separator = "."
+timezone = "Asia/Manila"
+cadence = "weekly"
+null_tokens = ["", "N/A", "NA", "-", "null", "None"]
+
+[[tenant]]
+code = "northfield"
+name = "Northfield Schools Network"
+enabled = false
+format = "ndjson"
+incoming_folder = "data/incoming/northfield"
+currency = "PHP"
+date_convention = "ISO"
+encoding = "utf-8"
+decimal_separator = "."
+thousands_separator = ""
+timezone = "Asia/Manila"
+cadence = "daily"
+null_tokens = ["", "N/A", "NA", "-", "null", "None"]

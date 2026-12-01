@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.parquet binary
+*.xlsx binary
+*.zip binary
+docs/data-catalog.md linguist-generated=true
+docs/assets/sample-report.html linguist-generated=true linguist-documentation

@@ -1,0 +1,2 @@
+# Reviewed decisions. Empty on purpose: the drift step stops until a person approves.
+# See config/approvals.example.toml for the entries that unblock the simulated customers.

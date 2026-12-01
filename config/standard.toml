@@ -1,0 +1,36 @@
+# The medallion standard as data (video chapters 3, 4, 7, 11, 14).
+[environments]
+names = ["dev", "test", "prod"]
+database_pattern = "onboarding_{env}"
+
+[layers]
+ordered = ["landing", "bronze", "silver", "gold"]
+schema_layers = ["bronze", "silver", "gold"]       # layers that live in the database
+not_used = ["platinum", "semantic"]
+
+[naming]
+bronze = "bronze_{tenant}"
+silver = "silver_{tenant}"
+gold = "gold_{tenant}"
+platform = "platform"
+sandbox = "sandbox_{name}"
+tenant_reader_role = "tenant_reader_{tenant}"
+
+[roles]
+engineer = "onboarding_engineer"
+customer_success = "customer_success"
+admin = "platform_admin"
+
+[sources]
+# M2: bronze schemas are organised by source system = the customer export.
+declared = ["buildright", "fiestafoods", "northfield"]
+
+[domains]
+silver = ["procurement"]
+gold = ["spend", "matching", "payments", "data_quality"]
+
+[silver]
+allowed_kinds = ["entity", "history", "reference", "reject"]
+
+[gold]
+table_prefixes = ["dim_", "fct_", "agg_", "data_quality_"]

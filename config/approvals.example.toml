@@ -1,0 +1,45 @@
+# Copy the blocks you need into config/approvals.toml, then re-run scripts/06_check_contracts.py.
+
+[[drift]]
+tenant = "buildright"
+entity = "purchase_order"
+kind = "rename"
+column = "cost_code"
+candidate = "cost_centre"
+approved_by = "your-name"
+approved_on = "2026-11-18"
+
+[[drift]]
+tenant = "fiestafoods"
+entity = "purchase_order"
+kind = "rename"
+column = "buyer"
+candidate = "buyer_id"
+approved_by = "your-name"
+approved_on = "2026-11-18"
+
+[[drift]]
+tenant = "northfield"
+entity = "purchase_order"
+kind = "rename"
+column = "requested_by_name"
+candidate = "requester_name"
+approved_by = "your-name"
+approved_on = "2026-11-18"
+
+[[drift]]
+tenant = "northfield"
+entity = "purchase_order"
+kind = "rename"
+column = "requested_by_email"
+candidate = "requester_email"
+approved_by = "your-name"
+approved_on = "2026-11-18"
+
+# Supplier merges the matcher put in review:
+# [[merge]]
+# tenant = "northfield"
+# alias = "Some Raw Name"
+# supplier_canonical = "Canonical Supplier Name"
+# approved_by = "your-name"
+# approved_on = "2026-11-18"

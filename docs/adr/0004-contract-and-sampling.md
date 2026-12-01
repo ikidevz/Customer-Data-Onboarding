@@ -1,0 +1,5 @@
+# ADR 0004: contract nullability and which files the draft learns from
+
+1. **Nullability comes from the canonical model, not observed null rates.** The blueprint derives it from observed nulls. A column that happened never to be null in the sample (BuildRight `Trade`) would become "required", and the customer dropping it would block processing for no business reason. Required = the canonical field is required for the entity (`mapping/synonyms.py: REQUIRED`).
+2. **Drafts learn from the oldest files** (`profile_sample = oldest`, 2 files per file family). Onboarding starts from the first sample a customer sends; drift happens in later deliveries. With `newest`, the post-drift shape would be baked into the contract and the drift tests would have nothing to detect.
+3. **Rename candidates** are extra columns with header similarity >=80 **or** sitting in the same position (same left neighbour among shared columns). `BUYER -> BUYER_ID` scores 77 and `Cost Code -> Cost Centre` 70, so the position rule is needed.

@@ -1,0 +1,40 @@
+environment = "dev"          # dev | test | prod
+scale_profile = "dev"        # dev | demo | stress
+seed = 20260302
+rule_version = 1
+
+# supplier matching (spike S3 tunes these)
+match_auto_threshold = 92
+match_review_threshold = 85
+match_scorer = "token_sort_ratio"   # token_sort_ratio | token_set_ratio (see docs/adr/0006)
+
+tolerance_amount = 0.01
+po_match_tolerance_pct = 1.0
+grace_runs = 2
+
+landing_retention_days = 90
+bronze_retention_days = 30
+unresolved_alert_days = 3
+sandbox_ttl_days = 30
+
+profile_sample = "oldest"    # which files script 02/03 look at: oldest | newest
+profile_sample_size = 2
+
+masking_salt = "dev-only-salt"
+db_host = "localhost"
+db_port = 5432
+db_user = "onboarding"
+db_password = "dev-only"
+role_password = "dev-only-role"
+
+inject_defects = "auto"      # auto = true in dev/test, false in prod
+log_level = "INFO"
+
+[aws]
+enabled = true
+endpoint_url = "http://localhost:4566"
+region = "us-east-1"
+access_key_id = "test"
+secret_access_key = "test"
+use_secrets = false          # read masking salt and DB passwords from Secrets Manager
+bucket_prefix = "onboarding"

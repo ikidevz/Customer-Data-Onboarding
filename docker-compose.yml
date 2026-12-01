@@ -1,0 +1,33 @@
+# PostgreSQL = the warehouse (real roles and GRANTs, so isolation can be tested for real).
+# Floci   = the AWS emulator (S3, SQS, SNS, Secrets Manager, CloudWatch Logs, Glue, Athena) on :4566.
+services:
+  postgres:
+    image: postgres:16
+    container_name: onboarding-postgres
+    environment:
+      POSTGRES_USER: ${ONBOARDING_DB_USER:-onboarding}
+      POSTGRES_PASSWORD: ${ONBOARDING_DB_PASSWORD:-dev-only}
+      POSTGRES_DB: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${ONBOARDING_DB_USER:-onboarding}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  floci:
+    image: floci/floci:latest
+    container_name: onboarding-floci
+    ports:
+      - "4566:4566"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data/floci:/app/data
+    environment:
+      FLOCI_STORAGE_MODE: hybrid
+
+volumes:
+  pgdata:

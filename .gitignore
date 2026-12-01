@@ -1,0 +1,31 @@
+# Python
+bin/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+
+# Secrets and local environment
+.env
+*.tfstate
+*.tfstate.*
+.terraform/
+*.auto.tfvars
+
+# Runtime data (landing, bronze exports, reports, simulation output) is never committed
+data/*
+!data/.gitkeep
+!data/.gitignore
+data/floci/
+
+# Reviewed configuration IS committed; customer mappings live in config/mappings/
+.hypothesis/

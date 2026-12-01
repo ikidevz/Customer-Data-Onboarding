@@ -1,0 +1,3 @@
+# ADR 0006: supplier matching uses token-sort similarity by default
+
+The blueprint specifies token-set similarity. rapidfuzz's token-set score returns 100 whenever one name's words are a subset of the other's: `santos hardware` vs `santos hardware supply` scores 100 (token-sort: 81, below the 85 review line), which would auto-merge two different suppliers at the 92 threshold. **Decision:** `match_scorer = "token_sort_ratio"` (setting; `token_set_ratio` still available). Ladder unchanged: tax-ID hash, normalised-name equality, similarity >= 92 auto, 85-92 review, below that new. Tax IDs are processed first so name-only observations attach to tax-anchored suppliers. Thresholds are starting values: spike S3 (tuning on larger `demo`/`stress` truth) has **not** been run.
