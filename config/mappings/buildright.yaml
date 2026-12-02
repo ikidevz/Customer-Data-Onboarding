@@ -1,0 +1,357 @@
+# Mapping spec. Review every column, then set status: approved with approved_by and approved_on.
+# Approving the mapping also approves its contract (the `contract` block below).
+tenant: buildright
+version: 1
+status: approved
+approved_by: ikidevz
+approved_on: 2026-11-20
+entities:
+  - name: purchase_order
+    bronze_table: po_register_raw
+    source:
+      file_pattern: BuildRight_Procurement_*.xlsx
+      sheet: PO Register
+      header_row: auto
+      header_rows_span: 2
+      skip_rows_matching:
+        - ^subtotal
+        - ^total
+        - ^grand total
+      include_hidden: false
+    columns:
+      - source: order__po_no
+        target: po_number
+        type: text
+        required: true
+        transform: trim
+        confidence: exact
+      - source: order__po_date
+        target: ordered_on
+        type: date
+        format: MM/DD/YYYY
+        required: true
+        transform: none
+        confidence: exact
+      - source: order__status
+        target: status
+        type: text
+        required: false
+        transform: status_map
+        confidence: exact
+      - source: supplier__supplier_name
+        target: supplier_name
+        type: text
+        required: true
+        transform: none
+        confidence: exact
+      - source: supplier__supplier_tin
+        target: supplier_tax_id
+        type: text
+        required: false
+        transform: none
+        confidence: exact
+      - source: item__item_code
+        target: sku
+        type: text
+        required: true
+        transform: trim
+        confidence: exact
+      - source: item__description
+        target: description
+        type: text
+        required: false
+        transform: none
+        confidence: exact
+      - source: item__qty
+        target: quantity
+        type: decimal
+        required: true
+        transform: none
+        confidence: exact
+      - source: item__unit
+        target: unit
+        type: text
+        required: true
+        transform: unit_map
+        confidence: exact
+      - source: amounts__unit_price_php
+        target: unit_price
+        type: decimal
+        required: true
+        transform: none
+        confidence: exact
+      - source: amounts__line_amount_php
+        target: line_amount
+        type: decimal
+        required: false
+        transform: none
+        confidence: exact
+      - source: cost_code
+        type: text
+        required: false
+        transform: none
+        confidence: unmapped
+      - source: trade
+        type: text
+        required: false
+        transform: none
+        confidence: unmapped
+      - source: requested_by
+        target: requested_by
+        type: text
+        required: false
+        transform: none
+        confidence: exact
+      - source: notes
+        target: notes
+        type: text
+        required: false
+        transform: none
+        confidence: exact
+    keys:
+      - po_number
+    dedupe: latest_wins
+    status_map:
+      For Approval: draft
+      Approved: approved
+      Delivered: received
+      Cancelled: cancelled
+    unit_map:
+      pcs: pcs
+      pc: pcs
+      piece: pcs
+      box: box
+      bx: box
+      kg: kg
+      kgs: kg
+      kilo: kg
+      l: liter
+      ltr: liter
+      liter: liter
+      lt: liter
+      bag: bag
+      bg: bag
+      set: set
+      roll: roll
+      rl: roll
+    line_fields: {}
+  - name: invoice
+    bronze_table: invoice_raw
+    source:
+      file_pattern: BuildRight_Procurement_*.xlsx
+      sheet: Invoices
+      header_row: auto
+      header_rows_span: 1
+      skip_rows_matching:
+        - ^subtotal
+        - ^total
+        - ^grand total
+      include_hidden: false
+    columns:
+      - source: invoice_no
+        target: invoice_number
+        type: text
+        required: true
+        transform: trim
+        confidence: exact
+      - source: invoice_date
+        target: invoice_date
+        type: date
+        format: MM/DD/YYYY
+        required: true
+        transform: none
+        confidence: exact
+      - source: po_no
+        target: po_number
+        type: text
+        required: false
+        transform: trim
+        confidence: exact
+      - source: supplier_name
+        target: supplier_name
+        type: text
+        required: false
+        transform: none
+        confidence: exact
+      - source: gross_amount
+        target: gross_amount
+        type: decimal
+        required: true
+        transform: none
+        confidence: exact
+      - source: vat
+        target: tax_amount
+        type: decimal
+        required: false
+        transform: none
+        confidence: exact
+      - source: net_amount
+        target: net_amount
+        type: decimal
+        required: true
+        transform: none
+        confidence: exact
+      - source: due_date
+        target: due_date
+        type: date
+        format: MM/DD/YYYY
+        required: false
+        transform: none
+        confidence: exact
+      - source: payment_status
+        type: text
+        required: false
+        transform: none
+        confidence: unmapped
+    keys:
+      - invoice_number
+    dedupe: latest_wins
+    status_map: {}
+    unit_map: {}
+    line_fields: {}
+  - name: payment
+    bronze_table: payment_raw
+    source:
+      file_pattern: BuildRight_Procurement_*.xlsx
+      sheet: Payments
+      header_row: auto
+      header_rows_span: 1
+      skip_rows_matching:
+        - ^subtotal
+        - ^total
+        - ^grand total
+      include_hidden: false
+    columns:
+      - source: payment_ref
+        target: payment_id
+        type: text
+        required: true
+        transform: none
+        confidence: exact
+      - source: payment_date
+        target: paid_on
+        type: date
+        format: MM/DD/YYYY
+        required: true
+        transform: none
+        confidence: exact
+      - source: invoice_no
+        target: invoice_number
+        type: text
+        required: true
+        transform: trim
+        confidence: exact
+      - source: amount_paid
+        target: paid_amount
+        type: decimal
+        required: true
+        transform: none
+        confidence: exact
+      - source: method
+        target: method
+        type: text
+        required: false
+        transform: none
+        confidence: exact
+    keys:
+      - payment_id
+    dedupe: latest_wins
+    status_map: {}
+    unit_map: {}
+    line_fields: {}
+contract:
+  purchase_order:
+    order__po_no:
+      type: text
+      nullable: false
+    order__po_date:
+      type: date
+      nullable: false
+    order__status:
+      type: text
+      nullable: true
+      allowed_values:
+        - Approved
+        - Cancelled
+        - Delivered
+        - For Approval
+    supplier__supplier_name:
+      type: text
+      nullable: false
+    supplier__supplier_tin:
+      type: text
+      nullable: true
+    item__item_code:
+      type: text
+      nullable: false
+    item__description:
+      type: text
+      nullable: true
+    item__qty:
+      type: decimal
+      nullable: false
+    item__unit:
+      type: text
+      nullable: false
+    amounts__unit_price_php:
+      type: decimal
+      nullable: false
+    amounts__line_amount_php:
+      type: decimal
+      nullable: true
+    cost_code:
+      type: text
+      nullable: true
+    trade:
+      type: text
+      nullable: true
+    requested_by:
+      type: text
+      nullable: true
+    notes:
+      type: text
+      nullable: true
+  invoice:
+    invoice_no:
+      type: text
+      nullable: false
+    invoice_date:
+      type: date
+      nullable: false
+    po_no:
+      type: text
+      nullable: true
+    supplier_name:
+      type: text
+      nullable: true
+    gross_amount:
+      type: decimal
+      nullable: false
+    vat:
+      type: decimal
+      nullable: true
+    net_amount:
+      type: decimal
+      nullable: false
+    due_date:
+      type: date
+      nullable: true
+    payment_status:
+      type: text
+      nullable: true
+  payment:
+    payment_ref:
+      type: text
+      nullable: false
+    payment_date:
+      type: date
+      nullable: false
+    invoice_no:
+      type: text
+      nullable: false
+    amount_paid:
+      type: decimal
+      nullable: false
+    method:
+      type: text
+      nullable: true

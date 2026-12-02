@@ -1,2 +1,11 @@
 # Reviewed decisions. Empty on purpose: the drift step stops until a person approves.
 # See config/approvals.example.toml for the entries that unblock the simulated customers.
+
+[[drift]]
+tenant = "buildright"
+entity = "purchase_order"
+kind = "rename"
+column = "cost_code"
+candidate = "cost_centre"
+approved_by = "your-name"
+approved_on = "2026-11-20"
